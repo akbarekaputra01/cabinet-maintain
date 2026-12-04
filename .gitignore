@@ -6,3 +6,6 @@
 .vscode/ipch
 include/secrets.h
 Project Proposal.pdf
+dashboard/node_modules/
+dashboard/.env
+dashboard/data/

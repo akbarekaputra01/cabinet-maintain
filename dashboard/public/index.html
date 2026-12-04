@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CABTAIN — Smart Cabinet Access Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <h1 class="brand-title">CABTAIN</h1>
+          <p class="brand-sub">Cabinet Maintain · Real-Time Access &amp; Audit Dashboard</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="mqttBadge" class="status-pill status-neutral">
+          <span class="dot"></span>
+          <span id="mqttText">MQTT: Menghubungkan...</span>
+        </div>
+        <div id="sseBadge" class="status-pill status-neutral">
+          <span class="dot"></span>
+          <span id="sseText">Stream: Menyambung...</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="alarmBanner" class="alarm-banner hidden" role="alert">
+        <div class="alarm-content">
+          <span class="alarm-icon">!</span>
+          <div>
+            <strong>PERINGATAN INTRUSI PAKSA (FORCED OPEN)</strong>
+            <p id="alarmText">Pintu kabinet terdeteksi dibuka paksa saat status terkunci.</p>
+          </div>
+        </div>
+        <span class="alarm-tag">ACTIVE ALARM</span>
+      </section>
+
+      <section class="top-grid">
+        <article class="card cabinet-card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">MONITOR KABINET REAL-TIME</span>
+              <h2 id="cabinetTitle" class="cabinet-id">KP_G1_1_101</h2>
+              <p id="cabinetLocation" class="muted">Ruang Operasional / Server</p>
+            </div>
+            <span id="deviceOnlinePill" class="badge badge-neutral">Menunggu Data</span>
+          </div>
+
+          <div class="twin-states">
+            <div class="state-box">
+              <span class="state-label">Status Kunci</span>
+              <strong id="lockStatusValue" class="state-value state-locked">LOCKED</strong>
+            </div>
+            <div class="state-box">
+              <span class="state-label">Status Pintu</span>
+              <strong id="doorStatusValue" class="state-value">CLOSED</strong>
+            </div>
+            <div class="state-box">
+              <span class="state-label">Keamanan</span>
+              <strong id="securityValue" class="state-value state-ok">AMAN</strong>
+            </div>
+          </div>
+
+          <div id="autoLockBox" class="autolock-box hidden">
+            <div class="autolock-head">
+              <span>Menunggu Tap-Out · Auto-Lock 30 detik</span>
+              <strong id="autoLockCountdown">30s</strong>
+            </div>
+            <div class="progress-track">
+              <div id="autoLockProgress" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="cabinet-footer">
+            <div>
+              <span class="muted small">Akses / UID Terakhir:</span>
+              <strong id="lastActorText">-</strong>
+            </div>
+            <div>
+              <span class="muted small">Event Terakhir:</span>
+              <strong id="lastEventText">-</strong>
+            </div>
+          </div>
+        </article>
+
+        <section class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-label">Event Hari Ini</span>
+            <strong id="kpiToday" class="kpi-value">0</strong>
+            <span class="kpi-sub">Total tersimpan: <span id="kpiTotal">0</span></span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Akses Diterima</span>
+            <strong id="kpiGranted" class="kpi-value text-green">0</strong>
+            <span class="kpi-sub">ACCESS_GRANTED</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Akses Ditolak</span>
+            <strong id="kpiDenied" class="kpi-value text-amber">0</strong>
+            <span class="kpi-sub">ACCESS_DENIED</span>
+          </article>
+          <article class="card kpi-card">
+            <span class="kpi-label">Pembukaan Paksa</span>
+            <strong id="kpiForced" class="kpi-value text-red">0</strong>
+            <span class="kpi-sub">FORCED_OPEN · Auto-lock: <span id="kpiAutoLock">0</span></span>
+          </article>
+        </section>
+      </section>
+
+      <section class="main-grid">
+        <article class="card logs-card">
+          <div class="card-header wrap">
+            <div>
+              <span class="eyebrow">REKAM JEJAK DIGITAL</span>
+              <h3>Audit Trail Akses Kabinet</h3>
+            </div>
+            <div class="actions-row">
+              <a id="exportCsvBtn" class="btn btn-secondary" href="/api/logs/export.csv">Export CSV</a>
+              <button id="clearLogsBtn" class="btn btn-danger-ghost" type="button">Bersihkan Log</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari UID, nama petugas, atau event..."
+              autocomplete="off"
+            />
+            <select id="eventFilter" aria-label="Filter jenis event">
+              <option value="">Semua Event</option>
+              <option value="ACCESS_GRANTED">ACCESS_GRANTED</option>
+              <option value="ACCESS_DENIED">ACCESS_DENIED</option>
+              <option value="DOOR_OPEN">DOOR_OPEN</option>
+              <option value="DOOR_CLOSED_WAITING_FOR_TAP_OUT">WAITING_TAP_OUT</option>
+              <option value="USER_TAP_OUT_LOCKED">USER_TAP_OUT_LOCKED</option>
+              <option value="AUTO_LOCK">AUTO_LOCK</option>
+              <option value="FORCED_OPEN">FORCED_OPEN</option>
+              <option value="FORCED_OPEN_CLOSED">FORCED_OPEN_CLOSED</option>
+              <option value="DEVICE_ONLINE">DEVICE_ONLINE</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Event</th>
+                  <th>Pintu</th>
+                  <th>Petugas / UID</th>
+                  <th>Sumber</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <tr>
+                  <td colspan="5" class="empty-cell">Belum ada data log masuk.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="side-stack">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">SIMULASI TESTING</span>
+                <h3>Simulator Event ESP32</h3>
+              </div>
+            </div>
+            <p class="muted small mb-12">
+              Uji alur status dan audit log sebelum hardware selesai dirakit.
+            </p>
+            <div class="sim-uid-row">
+              <label for="simUidInput" class="small muted">UID Kartu Simulasi</label>
+              <input id="simUidInput" type="text" value="F1:C5:BC:0A" placeholder="AA:BB:CC:DD" />
+            </div>
+            <div class="sim-buttons">
+              <button class="btn btn-green" data-sim="ACCESS_GRANTED" data-use-uid="1">Tap-In (Granted)</button>
+              <button class="btn btn-secondary" data-sim="DOOR_OPEN">Buka Pintu</button>
+              <button class="btn btn-amber" data-sim="DOOR_CLOSED_WAITING_FOR_TAP_OUT">Tutup (Wait Tap-Out)</button>
+              <button class="btn btn-secondary" data-sim="USER_TAP_OUT_LOCKED" data-use-uid="1">Tap-Out (Lock)</button>
+              <button class="btn btn-secondary" data-sim="AUTO_LOCK">Auto-Lock (30s)</button>
+              <button class="btn btn-red" data-sim="FORCED_OPEN">Paksa Buka (Alarm)</button>
+              <button class="btn btn-secondary" data-sim="FORCED_OPEN_CLOSED">Tutup Paksa</button>
+              <button class="btn btn-danger-ghost" data-sim="ACCESS_DENIED" data-use-uid="1">Kartu Ditolak</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">PEMETAAN KARTU RFID</span>
+                <h3>Daftar Petugas</h3>
+              </div>
+            </div>
+            <form id="cardForm" class="card-form">
+              <input id="cardUidInput" type="text" placeholder="UID (mis. F1:C5:BC:0A)" required />
+              <input id="cardNameInput" type="text" placeholder="Nama Petugas" required />
+              <input id="cardRoleInput" type="text" placeholder="Divisi / Role (opsional)" />
+              <button class="btn btn-primary" type="submit">Simpan Kartu</button>
+            </form>
+            <ul id="cardsList" class="cards-list"></ul>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

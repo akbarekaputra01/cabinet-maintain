@@ -487,16 +487,15 @@ void setup()
 
 void loop()
 {
-  const unsigned long now = millis();
-
   maintainNetworkConnection();
   updateDoorSensor();
 
+  const unsigned long autoLockNow = millis();
   if (waitingForTapOut &&
-      now - closedAt >= AUTO_LOCK_DELAY_MS)
+      autoLockNow - closedAt >= AUTO_LOCK_DELAY_MS)
   {
     lockCabinet("AUTO_LOCK");
-    autoLockAnimationAt = now;
+    autoLockAnimationAt = autoLockNow;
     autoLockAnimationActive = true;
   }
 
@@ -519,7 +518,7 @@ void loop()
     rfid.PCD_StopCrypto1();
   }
 
-  updateConnectionIndicator(now);
+  updateConnectionIndicator(millis());
 
   updateLockIndicator();
   delay(5);
