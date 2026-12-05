@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 880" width="1320" height="880" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1320" height="880" fill="#f1f5f9"/>
+
+  <!-- Header -->
+  <rect x="24" y="16" width="1272" height="62" rx="10" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="44" y="44" fill="#f8fafc" font-size="18" font-weight="800">CABTAIN — Tata Letak Presisi di Breadboard 400p × 2 (30 Kolom × 2 Board)</text>
+  <text x="44" y="64" fill="#94a3b8" font-size="12">Lepas 1–2 rel tengah breadboard agar jarak baris pas 10 lubang (25.4 mm) untuk ESP32 · Jalur 12V &amp; Solenoid TIDAK masuk breadboard</text>
+
+  <!-- ==================== BREADBOARD 1 (TOP 400p) ==================== -->
+  <g transform="translate(56, 98)">
+    <!-- Plastic body -->
+    <rect x="0" y="0" width="1060" height="312" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+    <text x="14" y="20" fill="#475569" font-size="11" font-weight="800">BREADBOARD 1 (400-Point Atas) — Rel Tengah Bawah Dilepas</text>
+
+    <!-- Top Power Rail (+ Red, - Blue) -->
+    <line x1="56" y1="34" x2="1028" y2="34" stroke="#ef4444" stroke-width="2"/>
+    <line x1="56" y1="68" x2="1028" y2="68" stroke="#3b82f6" stroke-width="2"/>
+    <text x="26" y="49" fill="#dc2626" font-size="12" font-weight="800">+</text>
+    <text x="26" y="65" fill="#2563eb" font-size="13" font-weight="800">−</text>
+    <text x="1034" y="49" fill="#dc2626" font-size="10" font-weight="700">3V3</text>
+    <text x="1034" y="65" fill="#2563eb" font-size="10" font-weight="700">GND</text>
+
+    <!-- Row labels a..e and f..j -->
+    <g fill="#64748b" font-size="10" font-weight="700" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="30" y="101">a</text><text x="30" y="121">b</text><text x="30" y="141">c</text><text x="30" y="161">d</text><text x="30" y="181">e</text>
+      <text x="30" y="219">f</text><text x="30" y="239">g</text><text x="30" y="259">h</text><text x="30" y="279">i</text><text x="30" y="299">j</text>
+    </g>
+
+    <!-- Center DIP Gap -->
+    <rect x="48" y="188" width="988" height="20" rx="3" fill="#e2e8f0"/>
+  </g>
+
+  <!-- ==================== BREADBOARD 2 (BOTTOM 400p) ==================== -->
+  <g transform="translate(56, 422)">
+    <rect x="0" y="0" width="1060" height="312" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+    <text x="14" y="298" fill="#475569" font-size="11" font-weight="800">BREADBOARD 2 (400-Point Bawah) — Rel Tengah Atas Dilepas</text>
+
+    <!-- Row labels a..e and f..j -->
+    <g fill="#64748b" font-size="10" font-weight="700" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+      <text x="30" y="26">a</text><text x="30" y="46">b</text><text x="30" y="66">c</text><text x="30" y="86">d</text><text x="30" y="106">e</text>
+      <text x="30" y="144">f</text><text x="30" y="164">g</text><text x="30" y="184">h</text><text x="30" y="204">i</text><text x="30" y="224">j</text>
+    </g>
+
+    <!-- Center DIP Gap -->
+    <rect x="48" y="113" width="988" height="20" rx="3" fill="#e2e8f0"/>
+
+    <!-- Bottom Power Rail (+ Red, - Blue) -->
+    <line x1="56" y1="242" x2="1028" y2="242" stroke="#ef4444" stroke-width="2"/>
+    <line x1="56" y1="276" x2="1028" y2="276" stroke="#3b82f6" stroke-width="2"/>
+    <text x="26" y="255" fill="#dc2626" font-size="12" font-weight="800">+</text>
+    <text x="26" y="271" fill="#2563eb" font-size="13" font-weight="800">−</text>
+    <text x="1034" y="255" fill="#dc2626" font-size="10" font-weight="700">5V</text>
+    <text x="1034" y="271" fill="#2563eb" font-size="10" font-weight="700">GND</text>
+  </g>
+
+  <!-- ==================== GENERATED HOLES & COLUMN NUMBERS ==================== -->
+  <!-- Cols 1..30: x = 114 + (col-1)*32 -->
+  <g id="holes" fill="#334155">
+    <!-- Column numbers above BB1 -->
+    <g font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#475569" text-anchor="middle">
+      <text x="114" y="92">1</text><text x="146" y="92">2</text><text x="178" y="92">3</text><text x="210" y="92">4</text><text x="242" y="92">5</text>
+      <text x="274" y="92">6</text><text x="306" y="92">7</text><text x="338" y="92">8</text><text x="370" y="92">9</text><text x="402" y="92">10</text>
+      <text x="434" y="92">11</text><text x="466" y="92">12</text><text x="498" y="92">13</text><text x="530" y="92">14</text><text x="562" y="92">15</text>
+      <text x="594" y="92">16</text><text x="626" y="92">17</text><text x="658" y="92">18</text><text x="690" y="92">19</text><text x="722" y="92">20</text>
+      <text x="754" y="92">21</text><text x="786" y="92">22</text><text x="818" y="92">23</text><text x="850" y="92">24</text><text x="882" y="92">25</text>
+      <text x="914" y="92">26</text><text x="946" y="92">27</text><text x="978" y="92">28</text><text x="1010" y="92">29</text><text x="1042" y="92">30</text>
+    </g>
+
+    <!-- Draw terminal strip grid (30 cols x 20 rows across both boards) -->
+    <!-- Using concise path/rects per row group is huge; let's place clean squares for key rows via SVG pattern! -->
+    <defs>
+      <pattern id="holePattern" width="32" height="20" patternUnits="userSpaceOnUse">
+        <rect x="14" y="6" width="6" height="6" rx="1" fill="#334155"/>
+      </pattern>
+    </defs>
+    <!-- BB1 a..e: y=190..290? Actually BB1 top y=98: a=196? Wait: a=98+98=196! -->
+    <!-- Exact BB1 row centers: a=196, b=216, c=236, d=256, e=276 | f=314, g=334, h=354, i=374, j=394 -->
+    <rect x="97" y="187" width="960" height="100" fill="url(#holePattern)"/>
+    <rect x="97" y="305" width="960" height="100" fill="url(#holePattern)"/>
+    <!-- BB2 row centers: a=445, b=465, c=485, d=505, e=525 | f=563, g=583, h=603, i=623, j=643 -->
+    <rect x="97" y="436" width="960" height="100" fill="url(#holePattern)"/>
+    <rect x="97" y="554" width="960" height="100" fill="url(#holePattern)"/>
+
+    <!-- Power rail holes (BB1 y=144, 159 and BB2 y=674, 689) -->
+    <rect x="129" y="136" width="928" height="36" fill="url(#holePattern)"/>
+    <rect x="129" y="666" width="928" height="36" fill="url(#holePattern)"/>
+  </g>
+
+  <!-- ==================== ESP32 DEVKIT V1 ON COLS 2..16 ==================== -->
+  <!-- Top row sits on BB1 row g (y=334), Bottom row sits on BB2 row d (y=505) -->
+  <g filter="url(#shadow)">
+    <rect x="116" y="324" width="504" height="192" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2" opacity="0.95"/>
+    <!-- USB Port on Left -->
+    <rect x="106" y="396" width="26" height="48" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+    <text x="119" y="424" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="800" transform="rotate(-90 119 420)">USB</text>
+    <!-- ESP-WROOM-32 Shield on Right -->
+    <rect x="430" y="352" width="128" height="136" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <text x="494" y="415" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="800">ESP-WROOM-32</text>
+    <text x="494" y="432" text-anchor="middle" fill="#475569" font-size="10" font-weight="600">Cols 2–16 (USB Kiri)</text>
+    <!-- PCB Antenna -->
+    <rect x="564" y="358" width="44" height="124" rx="4" fill="#334155"/>
+    <path d="M 574 374 L 598 374 L 598 392 L 574 392 L 574 410 L 598 410 L 598 428 L 574 428 L 574 446 L 598 446 L 598 464 L 574 464" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>
+  </g>
+
+  <!-- ESP32 Pin Labels (Top: BB1 g, cols 2..16 -> x=146..594; Bottom: BB2 d, cols 2..16) -->
+  <g font-size="9" font-weight="800" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">
+    <!-- Top Pins (y=346) -->
+    <text x="146" y="346" fill="#fca5a5">VIN</text>
+    <text x="178" y="346" fill="#cbd5e1">GND</text>
+    <text x="210" y="346" fill="#ffffff">D13</text>
+    <text x="242" y="346" fill="#64748b">D12</text>
+    <text x="274" y="346" fill="#ffffff">D14</text>
+    <text x="306" y="346" fill="#d8b4fe">D27</text>
+    <text x="338" y="346" fill="#ffffff">D26</text>
+    <text x="370" y="346" fill="#ffffff">D25</text>
+    <text x="402" y="346" fill="#ffffff">D33</text>
+    <text x="434" y="346" fill="#ffffff">D32</text>
+    <text x="466" y="346" fill="#64748b">D35</text>
+    <text x="498" y="346" fill="#64748b">D34</text>
+    <text x="530" y="346" fill="#64748b">VN</text>
+    <text x="562" y="346" fill="#64748b">VP</text>
+    <text x="594" y="346" fill="#64748b">EN</text>
+
+    <!-- Bottom Pins (y=502) -->
+    <text x="146" y="502" fill="#fdba74">3V3</text>
+    <text x="178" y="502" fill="#cbd5e1">GND</text>
+    <text x="210" y="502" fill="#64748b">D15</text>
+    <text x="242" y="502" fill="#64748b">D2</text>
+    <text x="274" y="502" fill="#64748b">D4</text>
+    <text x="306" y="502" fill="#7dd3fc">16</text>
+    <text x="338" y="502" fill="#64748b">17</text>
+    <text x="370" y="502" fill="#fde047">D5</text>
+    <text x="402" y="502" fill="#67e8f9">D18</text>
+    <text x="434" y="502" fill="#c4b5fd">D19</text>
+    <text x="466" y="502" fill="#64748b">D21</text>
+    <text x="498" y="502" fill="#64748b">RX0</text>
+    <text x="530" y="502" fill="#64748b">TX0</text>
+    <text x="562" y="502" fill="#f9a8d4">D22</text>
+    <text x="594" y="502" fill="#6ee7b7">D23</text>
+  </g>
+
+  <!-- ==================== ON-BOARD WIRES & COMPONENTS ==================== -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Power Bridges: -->
+    <!-- BB2 5V+ (col 2, y=674) -> ESP32 VIN (col 2, BB1 row h y=354? No, use BB1 j or wrap left col 1!) -->
+    <path d="M 146 674 L 82 674 L 82 314 L 146 314" stroke="#ef4444" stroke-width="3.2"/>
+    <!-- BB2 GND- (col 3, y=689) -> ESP32 Bottom GND (col 3, e y=525) -->
+    <path d="M 178 689 L 178 525" stroke="#1e293b" stroke-width="3.2"/>
+    <!-- ESP32 Top GND (col 3, f y=314) -> BB1 GND- (col 3, y=159) -->
+    <path d="M 178 314 L 178 159" stroke="#1e293b" stroke-width="3.2"/>
+    <!-- ESP32 3V3 (col 2, BB2 e y=525) -> BB1 3V3+ (col 2, y=144) via left edge -->
+    <path d="M 146 525 L 66 525 L 66 144 L 146 144" stroke="#f97316" stroke-width="3.2"/>
+
+    <!-- LED 1 (Lock Status RGB) on BB1 cols 19..22 (19:R, 20:COM/GND, 21:G, 22:B) -->
+    <!-- D13 (col 4, j y=394) -> col 19 (i y=374) -->
+    <path d="M 210 394 L 210 404 L 690 404 L 690 374" stroke="#ef4444" stroke-width="2.8"/>
+    <!-- D14 (col 6, h y=354) -> col 21 (h y=354) -->
+    <path d="M 274 354 L 274 388 L 754 388 L 754 354" stroke="#22c55e" stroke-width="2.8"/>
+    <!-- D25 (col 9, f y=314) -> col 22 (f y=314) routed above ESP32 -->
+    <path d="M 370 314 L 370 296 L 614 296 L 614 368 L 786 368 L 786 314" stroke="#3b82f6" stroke-width="2.8"/>
+    <!-- LED 1 Common (col 20, a y=196) -> BB1 GND- (col 20, y=159) -->
+    <path d="M 722 196 L 722 159" stroke="#1e293b" stroke-width="2.8"/>
+
+    <!-- LED 2 (Network Status RGB) on BB2 cols 19..22 (19:R, 20:COM/GND, 21:G, 22:B) -->
+    <!-- D26 (col 8, BB1 i y=374) -> BB2 col 19 (j y=643) -->
+    <path d="M 338 374 L 338 396 L 658 396 L 658 643 L 690 643" stroke="#dc2626" stroke-width="2.8"/>
+    <!-- D32 (col 11, BB1 f y=314) -> BB2 col 21 (i y=623) -->
+    <path d="M 434 314 L 434 282 L 642 282 L 642 623 L 754 623" stroke="#16a34a" stroke-width="2.8"/>
+    <!-- D33 (col 10, BB1 f y=314) -> BB2 col 22 (h y=603) routed above ESP32 -->
+    <path d="M 402 314 L 402 289 L 626 289 L 626 603 L 786 603" stroke="#2563eb" stroke-width="2.8"/>
+    <!-- LED 2 Common (col 20, BB2 j y=643) -> BB2 GND- (col 20, y=689) -->
+    <path d="M 722 643 L 722 689" stroke="#1e293b" stroke-width="2.8"/>
+  </g>
+
+  <!-- LED 1 Body & Resistors (BB1 cols 20..23) -->
+  <g>
+    <!-- 3x Resistors 220-330 Ohm bridging BB1 e..f -->
+    <rect x="683" y="280" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="747" y="280" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="779" y="280" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <text x="690" y="299" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <text x="754" y="299" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <text x="786" y="299" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <!-- LED 1 Dome on cols 19..22 -->
+    <rect x="680" y="206" width="116" height="42" rx="21" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="738" y="231" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="800">LED 1: LOCK RGB</text>
+    <rect x="676" y="253" width="124" height="16" rx="4" fill="#ffffff" opacity="0.92"/>
+    <text x="738" y="264" text-anchor="middle" fill="#334155" font-size="9" font-weight="800">19:R · 20:GND · 21:G · 22:B</text>
+  </g>
+
+  <!-- LED 2 Body & Resistors (BB2 cols 19..22) -->
+  <g>
+    <!-- 3x Resistors 220-330 Ohm bridging BB2 e..f -->
+    <rect x="683" y="530" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="747" y="530" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="779" y="530" width="14" height="30" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+    <text x="690" y="549" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <text x="754" y="549" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <text x="786" y="549" text-anchor="middle" fill="#78350f" font-size="8" font-weight="800">R</text>
+    <!-- LED 2 Dome on cols 19..22 -->
+    <rect x="680" y="454" width="116" height="42" rx="21" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="738" y="479" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="800">LED 2: NET RGB</text>
+    <rect x="676" y="501" width="124" height="16" rx="4" fill="#ffffff" opacity="0.92"/>
+    <text x="738" y="512" text-anchor="middle" fill="#334155" font-size="9" font-weight="800">19:R · 20:GND · 21:G · 22:B</text>
+  </g>
+
+  <!-- ==================== EXTERNAL JUMPER CALLOUTS (RIGHT) ==================== -->
+  <g transform="translate(1134, 98)" filter="url(#shadow)">
+    <rect width="162" height="172" rx="10" fill="#1e40af" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="12" y="24" fill="#ffffff" font-size="12" font-weight="800">Ke RC522 (7 Kabel)</text>
+    <g font-size="10" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#dbeafe">
+      <text x="12" y="46">3.3V ← Rel + BB1</text>
+      <text x="12" y="64">GND  ← Rel − BB1</text>
+      <text x="12" y="82">SDA  ← Col 9  (D5)</text>
+      <text x="12" y="100">SCK  ← Col 10 (D18)</text>
+      <text x="12" y="118">MOSI ← Col 16 (D23)</text>
+      <text x="12" y="136">MISO ← Col 11 (D19)</text>
+      <text x="12" y="154">RST  ← Col 15 (D22)</text>
+    </g>
+  </g>
+
+  <g transform="translate(1134, 286)" filter="url(#shadow)">
+    <rect width="162" height="84" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="12" y="24" fill="#0f172a" font-size="12" font-weight="800">Ke Reed Switch</text>
+    <g font-size="10" font-weight="700" font-family="ui-monospace, Menlo, monospace">
+      <text x="12" y="48" fill="#9333ea">Kaki 1 ← Col 7 (D27)</text>
+      <text x="12" y="66" fill="#0f172a">Kaki 2 ← Rel − BB1</text>
+    </g>
+  </g>
+
+  <g transform="translate(1134, 386)" filter="url(#shadow)">
+    <rect width="162" height="134" rx="10" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+    <text x="12" y="24" fill="#ffffff" font-size="12" font-weight="800">Ke Relay 5V JD-VCC</text>
+    <g font-size="10" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#fee2e2">
+      <text x="12" y="48">JD-VCC ← Rel + BB2(5V)</text>
+      <text x="12" y="66">VCC    ← Rel + BB1(3V3)</text>
+      <text x="12" y="84">IN1    ← Col 7 (RX2/16)</text>
+      <text x="12" y="102">GND    ← Rel − BB2</text>
+      <text x="12" y="120" fill="#fef08a">(Cabut cap JD-VCC!)</text>
+    </g>
+  </g>
+
+  <g transform="translate(1134, 536)" filter="url(#shadow)">
+    <rect width="162" height="198" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="12" y="24" fill="#f8fafc" font-size="12" font-weight="800">Off-Board (12V)</text>
+    <text x="12" y="42" fill="#fca5a5" font-size="10.5" font-weight="700">JANGAN ke breadboard!</text>
+    <g font-size="10" font-weight="600" fill="#cbd5e1">
+      <text x="12" y="66">• Adaptor 12V(+) →</text>
+      <text x="20" y="82">Step-Down IN+ &amp; COM</text>
+      <text x="12" y="104">• Adaptor 12V(-) →</text>
+      <text x="20" y="120">Step-Down IN- &amp; Sol(-)</text>
+      <text x="12" y="142">• Relay NO → Sol(+)</text>
+      <text x="12" y="164">• 1N4007 paralel koil</text>
+      <text x="20" y="180">(garis putih ke NO)</text>
+    </g>
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BAR ==================== -->
+  <rect x="24" y="754" width="1272" height="106" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="780" fill="#0f172a" font-size="13" font-weight="800">Kenapa 400p × 2 Paling Pas untuk ESP32?</text>
+  <text x="42" y="802" fill="#334155" font-size="12">1. ESP32 menduduki Kolom 2–16 (Baris g BB1 &amp; Baris d BB2), sehingga SETIAP pin kiri &amp; kanan masih punya 4 lubang bebas untuk kabel jumper.</text>
+  <text x="42" y="822" fill="#334155" font-size="12">2. Kolom 19–22 di BB1 &amp; BB2 cukup untuk 2× LED RGB + 6× resistor 220–330 Ω (kaki resistor melintasi celah tengah baris e → f).</text>
+  <text x="42" y="842" fill="#334155" font-size="12">3. Rel atas BB1 khusus 3.3V + GND (untuk RC522, LED, &amp; VCC Relay), sedangkan Rel bawah BB2 khusus 5V + GND dari Step-Down (untuk ESP32 VIN &amp; JD-VCC Relay).</text>
+</svg>

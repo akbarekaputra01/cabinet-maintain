@@ -1,99 +1,241 @@
-# CABTAIN - Cabinet Maintain
+# CABTAIN — Cabinet Maintain
 
-Firmware PlatformIO untuk prototipe kontrol akses kabinet berbasis ESP32 DevKit V1,
-RC522 RFID, reed switch, tiga LED RGB, dan broker MQTT EMQX Cloud.
+Sistem prototipe kontrol akses dan audit trail kabinet pintar berbasis **ESP32 DevKit V1**, **RFID RC522**, **Reed Switch (MC-38)**, **Relay 5V (`JD-VCC`) + Solenoid Door Lock 12V**, **EMQX Cloud (MQTT TLS)**, dan **Web Dashboard real-time (Node.js + SQLite)**.
 
-> **Prototype only:** RFID UID-only authentication is not suitable as the sole
-> security control for a production cabinet; card UIDs can be copied. The current
-> firmware also does not buffer MQTT events when the network is unavailable.
+> **Prototype notice:** Otentikasi berbasis UID RFID saja tidak disarankan sebagai satu-satunya kontrol keamanan untuk produksi karena UID kartu dapat diduplikasi. Firmware saat ini juga belum melakukan buffering event lokal (LittleFS) saat koneksi jaringan terputus.
 
-## Requirements
+---
 
-- VS Code with the PlatformIO IDE extension
-- ESP32 DOIT DevKit V1
-- RC522 RFID reader and compatible card/tag
-- Magnetic reed switch and magnet
-- Three RGB LEDs; one simulates the door-lock actuator
-- Resistors (220-330 ohm) for each RGB color channel
-- 2.4 GHz Wi-Fi and an EMQX Cloud Serverless deployment
-
-## Configure private values
-
-1. Copy `include/secrets.example.h` to `include/secrets.h`.
-2. Set the Wi-Fi SSID/password, EMQX client username/password, and authorized card
-   UID in `include/secrets.h`.
-3. Keep `include/secrets.h` private. It is excluded by `.gitignore`.
-
-The EMQX endpoint and TLS port are configured in `src/main.cpp`; the public CA
-certificate is in `include/emqxsl_ca.h`. Create MQTT credentials in the EMQX
-deployment's client authentication settings. Do not commit passwords, Wi-Fi
-credentials, or authorized card UIDs.
-
-## Wiring
-
-### RC522 (SPI)
-
-| RC522 | ESP32 DevKit V1 |
-|---|---|
-| 3.3V / VCC | 3V3 |
-| GND | GND |
-| SDA / SS | GPIO5 |
-| SCK | GPIO18 |
-| MOSI | GPIO23 |
-| MISO | GPIO19 |
-| RST | GPIO22 |
-| IRQ | Not connected |
-
-Power the RC522 from **3.3 V**, not 5 V. On this module, `SDA` is used as SPI
-chip-select (SS).
-
-### Reed switch
-
-Connect one reed-switch lead to GPIO27 and the other to GND. The firmware uses
-`INPUT_PULLUP` and assumes the contact closes when the magnet is near:
-
-- Magnet near / contact closed / GPIO LOW: door `CLOSED`
-- Magnet away / contact open / GPIO HIGH: door `OPEN`
-
-The reed switch must be a dry contact. Never connect 12 V to an ESP32 GPIO.
-
-### RGB LEDs
-
-Use one 220-330 ohm resistor in series with **each** color channel.
-
-| LED | Red | Green | Blue |
-|---|---:|---:|---:|
-| Lock status | GPIO13 | GPIO14 | GPIO25 |
-| Network status | GPIO26 | GPIO32 | GPIO33 |
-| Lock actuator simulation | GPIO16 | GPIO17 | GPIO21 |
-
-For common-cathode RGB LEDs, connect the common pin to GND. For common-anode
-LEDs, connect common to 3V3 and set `RGB_COMMON_ANODE` to `true` in `src/main.cpp`.
-Confirm the LED pinout before wiring; RGB lead order varies by part.
-
-The third RGB LED is only a visual lock simulation (red = locked, green =
-unlocked). It does not drive a solenoid. Never connect a solenoid directly to an
-ESP32 GPIO.
-
-## Build, upload, and monitor
-
-1. Open this directory in VS Code.
-2. Run **PlatformIO: Build**.
-3. Connect the ESP32 and run **PlatformIO: Upload**.
-4. Open **PlatformIO: Serial Monitor** at 115200 baud.
-
-The firmware publishes events to:
+## Struktur Proyek
 
 ```text
-cabtain/KP_G1_1_101/events
+cabinet-maintain/
+├── src/
+│   └── main.cpp                 # Firmware ESP32 (RFID, reed switch, solenoid pulse, LED, MQTT TLS)
+├── include/
+│   ├── secrets.example.h        # Template kredensial Wi-Fi, EMQX, dan daftar UID kartu
+│   ├── secrets.h                # Kredensial privat (di-ignore Git)
+│   └── emqxsl_ca.h              # Sertifikat CA TLS untuk EMQX Cloud
+├── docs/
+│   └── wiring-diagram.svg       # Diagram pengkabelan lengkap bergaya Fritzing
+├── dashboard/
+│   ├── package.json             # Dependensi & skrip Node.js
+│   ├── .env.example             # Template konfigurasi dashboard
+│   ├── schema.sql               # Skema SQLite (siap migrasi ke PostgreSQL)
+│   ├── src/
+│   │   ├── server.js            # HTTP server, REST API, & SSE real-time stream
+│   │   ├── mqttClient.js        # Subscriber MQTT TLS ke EMQX Cloud
+│   │   ├── db.js                # State machine kabinet & query SQLite
+│   │   └── config.js            # Loader .env + fallback ../include/secrets.h
+│   └── public/
+│       ├── index.html           # UI Dashboard CABTAIN
+│       ├── styles.css           # Styling dark control-room UI
+│       └── app.js               # Frontend live stream, filter, simulator, & direktori kartu
+├── platformio.ini               # Konfigurasi build & library PlatformIO
+└── README.md
 ```
 
-Subscribe in MQTTX to `cabtain/#` using the same EMQX hostname, TLS port 8883,
-and client credentials. Expected events include `DEVICE_ONLINE`,
-`ACCESS_GRANTED`, `ACCESS_DENIED`, `DOOR_OPEN`, `DOOR_CLOSED_WAITING_FOR_TAP_OUT`,
-`USER_TAP_OUT_LOCKED`, `AUTO_LOCK`, and `FORCED_OPEN`.
+---
 
-The network LED shows blue during startup/connection, flashes blue three times
-after MQTT connects, and flashes red while offline. The lock LED follows the
-proposal's locked, granted, denied, forced-open, waiting-for-tap-out, and
-auto-lock states.
+## Kebutuhan Hardware & Software
+
+### Hardware
+- **1× ESP32 DOIT DevKit V1** (30-pin)
+- **1× Modul RFID RC522** (13.56 MHz) + kartu/tag RFID
+- **1× Sensor Pintu Magnetik / Reed Switch** (`MC-38` atau reed switch kaca + magnet)
+- **1× Solenoid Door Lock 12V DC** (*fail-secure*, tipe mulut pengait 4-kabel)
+- **1× Modul Relay 1-Channel 5V** dengan optocoupler (`JD-VCC` / `VCC`)
+- **1× Dioda `1N4007`** (*flyback diode* paralel di koil solenoid)
+- **2× LED RGB** (Lock Status & Network Status) + **6× Resistor `220–330 Ω`**
+- **1× Adaptor 12V DC** (1A–2A) + **DC Jack Female**
+- **1× Step-Down Buck Converter (12V → 5V)**
+
+### Software
+- **VS Code** + ekstensi **PlatformIO IDE** (untuk build & upload firmware ESP32)
+- **Node.js v22.5+ / v24+** (menggunakan modul bawaan `node:sqlite`)
+- **Wi-Fi 2.4 GHz** dan deployment **EMQX Cloud Serverless**
+
+---
+
+## Wiring & Diagram Rangkaian
+
+Lihat diagram lengkap bergaya Fritzing di **[`docs/wiring-diagram.svg`](docs/wiring-diagram.svg)**.
+
+### 1. Jalur Daya (Adaptor 12V, Step-Down 5V, ESP32)
+| Sumber | Tujuan | Catatan |
+|---|---|---|
+| `Adaptor 12V (+)` | `Step-Down IN+` | Sumber tegangan step-down |
+| `Adaptor 12V (+)` | `Relay COM` | Sumber 12V untuk solenoid |
+| `Adaptor 12V (-)` | `Step-Down IN-` | Ground sumber 12V |
+| `Adaptor 12V (-)` | `Solenoid Koil Hitam (tebal)` | Jalur balik 12V solenoid |
+| `Step-Down OUT+ (5V)` | `ESP32 VIN` & `Relay JD-VCC` | **Wajib kalibrasi tepat `5.0V` dulu** |
+| `Step-Down OUT- (GND)` | `ESP32 GND` & `Relay GND` | Common ground |
+
+> **Peringatan keamanan:**
+> - **Jangan pernah** menghubungkan tegangan 12V ke pin mana pun pada ESP32.
+> - **Cabut kabel `ESP32 VIN`** dari Step-Down (atau matikan adaptor 12V) setiap kali mencolokkan USB laptop untuk upload kode.
+
+### 2. Modul Relay 5V (`JD-VCC` / `VCC`), Dioda `1N4007`, & Solenoid 4-Kabel
+> **Cabut dan simpan tutup plastik (*jumper cap*) `JD-VCC`–`VCC`** agar jalur 5V koil relay dan logika 3.3V optocoupler terpisah.
+
+| Pin / Kabel | Terhubung ke | Catatan |
+|---|---|---|
+| `Relay JD-VCC` *(header 2-pin)* | `Step-Down OUT+ (5V)` | Daya koil relay 5V |
+| `Relay VCC` *(sebelah `JD-VCC`)* | *kosong* | Jangan dipasang apa-apa |
+| `Relay VCC` *(header `VCC/IN1/GND`)* | `ESP32 3V3` | Daya optocoupler 3.3V |
+| `Relay IN1` | `ESP32 GPIO16 (RX2)` | Active-LOW (`HIGH` = mati, `LOW` = nyala) |
+| `Relay GND` | `GND` bersama | Gabung `ESP32 GND` & `Step-Down OUT-` |
+| `Relay COM` | `Adaptor 12V (+)` | |
+| `Relay NO` | `Solenoid Koil Merah (tebal)` | Fail-secure: terkunci saat relay mati |
+| `Relay NC` | *kosong* | Tidak dipakai |
+| `Solenoid Koil Hitam (tebal)` | `Adaptor 12V (-)` | |
+| `Dioda 1N4007` | Paralel di 2 kabel koil solenoid | **Garis putih (katoda) ke `NO` (+12V)**, polos (anoda) ke `12V (-)` |
+| `Solenoid 2 Kabel Tipis` | *kosong / isolasi* | Limit switch internal, tidak dipakai |
+
+### 3. RFID RC522 (SPI)
+| Pin RC522 | ESP32 DevKit V1 | Catatan |
+|---|---|---|
+| `3.3V / VCC` | `3V3` | **Wajib 3.3V**, jangan 5V |
+| `GND` | `GND` | |
+| `SDA / SS` | `GPIO5` | |
+| `SCK` | `GPIO18` | |
+| `MOSI` | `GPIO23` | |
+| `MISO` | `GPIO19` | |
+| `RST` | `GPIO22` | |
+| `IRQ` | *tidak terhubung* | |
+
+### 4. Reed Switch & 2× LED RGB
+Pasang **1 resistor `220–330 Ω`** seri pada **setiap** kaki warna LED RGB.
+
+| Komponen | Pin Komponen | ESP32 DevKit V1 | Catatan |
+|---|---|---|---|
+| **Reed Switch / MC-38** | Kaki 1 / Kaki 2 | `GPIO27` / `GND` | `INPUT_PULLUP`: magnet dekat = `LOW` (`CLOSED`), jauh = `HIGH` (`OPEN`) |
+| **LED Lock Status** | `R / G / B` | `GPIO13 / GPIO14 / GPIO25` | Common ke `GND` (atau `3V3` jika `RGB_COMMON_ANODE = true`) |
+| **LED Network Status** | `R / G / B` | `GPIO26 / GPIO32 / GPIO33` | Common ke `GND` (atau `3V3` jika `RGB_COMMON_ANODE = true`) |
+
+---
+
+## Konfigurasi Privat (`include/secrets.h`)
+
+1. Salin `include/secrets.example.h` menjadi `include/secrets.h`.
+2. Isi kredensial Wi-Fi 2.4 GHz, kredensial client EMQX Cloud, dan daftar UID kartu yang diizinkan (`ALLOWED_UIDS`).
+3. Jangan commit `include/secrets.h` (sudah masuk `.gitignore`).
+
+Endpoint broker TLS (`MQTT_HOST`, port `8883`) dan `CABINET_ID` dikonfigurasi di `src/main.cpp`, sedangkan sertifikat CA ada di `include/emqxsl_ca.h`.
+
+---
+
+## Build & Upload Firmware ESP32
+
+1. Buka folder proyek ini di VS Code (dengan ekstensi PlatformIO IDE).
+2. Pastikan kabel `VIN` dari Step-Down dilepas saat mencolokkan USB laptop.
+3. Jalankan **PlatformIO: Build** lalu **PlatformIO: Upload** (atau lewat CLI):
+   ```bash
+   pio run --environment esp32doit-devkit-v1
+   pio run --environment esp32doit-devkit-v1 --target upload
+   pio device monitor --environment esp32doit-devkit-v1
+   ```
+4. Buka **Serial Monitor** di **115200 baud**.
+
+### Alur Logika Firmware & Indikator LED
+- **Tap-In (`ACCESS_GRANTED`)**: kartu terdaftar di-tap saat terkunci → relay aktif atomik selama **`150 ms`** (`SOLENOID_PULSE_MS = 150`) untuk melepas pengait solenoid tanpa membuat koil panas, LED Lock berubah **hijau**.
+- **Buka Pintu (`DOOR_OPEN`)**: reed switch terbuka saat sesi aktif.
+- **Tutup Pintu (`DOOR_CLOSED_WAITING_FOR_TAP_OUT`)**: pintu merapat kembali → LED Lock **kuning**, timer **30 detik** (`AUTO_LOCK_DELAY_MS = 30000`) dimulai.
+- **Tap-Out (`USER_TAP_OUT_LOCKED`)**: tap kartu saat pintu tertutup → sesi selesai, LED Lock **merah**. *(Jika pintu masih terbuka, sistem menolak dengan `ACCESS_DENIED` + kedip merah 1,2 detik.)*
+- **Auto-Lock (`AUTO_LOCK`)**: jika 30 detik berlalu tanpa tap-out → sesi dikunci otomatis + kedip hijau 1,2 detik.
+- **Pembukaan Paksa (`FORCED_OPEN` / `FORCED_OPEN_CLOSED`)**: pintu terbuka saat kabinet terkunci → alarm LED Lock **kedip merah cepat** hingga pintu ditutup kembali.
+- **LED Network**: **biru** saat boot/online (kedip biru 3× saat baru terhubung MQTT), **kedip merah** saat offline.
+
+### Format Payload MQTT
+Topik publish: `cabtain/KP_G1_1_101/events`
+
+```json
+{
+  "cabinet_id": "KP_G1_1_101",
+  "uid": "F1:C5:BC:0A",
+  "event": "ACCESS_GRANTED",
+  "door_status": "CLOSED",
+  "timestamp": 1796034683
+}
+```
+
+---
+
+## Menjalankan Web Dashboard (`dashboard/`)
+
+Dashboard berjalan sebagai aplikasi full-stack lokal (**Node.js + SQLite + MQTT TLS subscriber + Server-Sent Events**).
+
+### 1. Instalasi & Jalankan
+```bash
+cd dashboard
+npm install
+npm start
+```
+Untuk mode pengembangan dengan auto-reload:
+```bash
+cd dashboard
+npm run dev
+```
+Setelah server berjalan, buka browser ke:
+```text
+http://localhost:3000
+```
+
+### 2. Menghentikan & Mereset Dashboard
+- **Menghentikan server:** tekan **`Ctrl + C`** di terminal tempat `npm start` berjalan (server akan memutus koneksi MQTT dan menutup HTTP server dengan rapi).
+- **Jika terminal sudah tertutup / port `3000` masih terpakai (macOS/Linux):**
+  ```bash
+  lsof -ti :3000 | xargs kill
+  ```
+- **Reset riwayat log saja:** klik tombol **"Bersihkan Log"** di pojok kanan atas tabel Audit Trail pada `http://localhost:3000` (daftar kartu & status kabinet tetap tersimpan).
+- **Reset total dari nol** (hapus semua log, alarm, status kabinet, dan daftar kartu): hentikan server dulu, lalu jalankan:
+  ```bash
+  rm -f dashboard/data/cabtain.db*
+  cd dashboard && npm start
+  ```
+
+### 3. Konfigurasi Lingkungan (Opsional)
+Secara default, backend otomatis membaca `MQTT_USERNAME`, `MQTT_PASSWORD`, dan `ALLOWED_UIDS` dari `../include/secrets.h` serta sertifikat CA dari `../include/emqxsl_ca.h`.
+
+Jika ingin menimpa konfigurasi (misalnya port server, topik, atau kredensial terpisah):
+```bash
+cp dashboard/.env.example dashboard/.env
+```
+Lalu sesuaikan nilai di `dashboard/.env`:
+```env
+PORT=3000
+MQTT_HOST=m31f76cc.ala.asia-southeast1.emqxsl.com
+MQTT_PORT=8883
+MQTT_TOPIC=cabtain/#
+MQTT_USERNAME=
+MQTT_PASSWORD=
+DB_PATH=./data/cabtain.db
+```
+
+### 4. Fitur Dashboard
+- **Monitor Kabinet Real-Time**: menampilkan status `LOCKED` / `UNLOCKED` / `WAITING_TAP_OUT`, status pintu (`OPEN` / `CLOSED`), status keamanan, dan **countdown bar Auto-Lock 30 detik** secara live melalui SSE (`/api/stream`).
+- **Banner Alarm Intrusi**: peringatan merah berkedip otomatis saat `FORCED_OPEN` aktif hingga `FORCED_OPEN_CLOSED` diterima.
+- **Ringkasan KPI**: total event hari ini, akses diterima, akses ditolak, pembukaan paksa, dan auto-lock.
+- **Audit Trail & Export CSV**: tabel log real-time yang disimpan permanen di SQLite (`dashboard/data/cabtain.db`), dilengkapi pencarian UID/nama, filter jenis event, tombol **Export CSV**, dan tombol bersihkan log.
+- **Direktori Kartu RFID (`card_users`)**: memetakan UID kartu (mis. `F1:C5:BC:0A`) ke nama petugas & divisi agar log mudah dibaca.
+- **Simulator Event ESP32**: tombol uji satu klik untuk mensimulasikan semua event langsung dari UI tanpa perlu hardware aktif.
+
+### 5. Ringkasan Endpoint API Dashboard
+| Method | Endpoint | Fungsi |
+|---|---|---|
+| `GET` | `/api/state` | Status MQTT, daftar kabinet, statistik KPI, daftar kartu, dan log terbaru |
+| `GET` | `/api/logs` | Daftar access log (query: `cabinet_id`, `event`, `search`, `limit`, `offset`) |
+| `GET` | `/api/logs/export.csv` | Unduh audit trail dalam format CSV |
+| `GET` | `/api/stream` | Server-Sent Events (SSE) untuk update real-time ke browser |
+| `POST` | `/api/cards` | Tambah / perbarui pemetaan `uid` → `owner_name` & `role` |
+| `DELETE` | `/api/cards/:uid` | Hapus kartu dari direktori |
+| `POST` | `/api/simulate` | Kirim event simulasi ke database & broadcast ke dashboard |
+| `POST` | `/api/logs/clear` | Kosongkan tabel `access_logs` |
+
+---
+
+## Troubleshooting Singkat
+- **Relay tidak bunyi *klik* saat tes pakai USB saja:** pastikan Adaptor 12V aktif menyuplai `5.0V` dari Step-Down ke **`JD-VCC`** (kabel `ESP32 VIN` boleh dilepas saat USB tersambung agar tetap bisa memantau Serial Monitor).
+- **RFID RC522 tidak terbaca:** cek kekencangan kabel SPI (`D5`, `D18`, `D19`, `D22`, `D23`) dan pastikan daya RC522 di **`3V3`** (bukan 5V), lalu lakukan *power-cycle* penuh.
+- **Solenoid tidak membuka saat relay *klik*:** pastikan mulut solenoid sedang menggigit (terkunci), cek arah garis putih **`1N4007`** menghadap ke **`NO` (+12V)**, dan pastikan Adaptor 12V minimal `1.5A–2A`.
+- **Dashboard `MQTT: unconfigured`:** pastikan `include/secrets.h` atau `dashboard/.env` sudah diisi kredensial EMQX Cloud yang valid.
