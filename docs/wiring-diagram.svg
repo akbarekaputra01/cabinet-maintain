@@ -1,0 +1,341 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 960" width="1460" height="960" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e5e9f0" stroke-width="0.8"/>
+    </pattern>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Background (Fritzing Breadboard View Style) -->
+  <rect width="1460" height="960" fill="#f8fafc"/>
+  <rect width="1460" height="960" fill="url(#grid)"/>
+
+  <!-- Title Banner -->
+  <rect x="24" y="18" width="1412" height="64" rx="12" fill="#0f172a" filter="url(#shadow)"/>
+  <text x="46" y="47" fill="#f8fafc" font-size="20" font-weight="800" letter-spacing="0.5">CABTAIN — Fritzing-Style Wiring Diagram (ESP32 + RC522 + Reed Switch + 2x RGB LED + Relay 5V + 1N4007 + Solenoid 12V)</text>
+  <text x="46" y="69" fill="#94a3b8" font-size="12.5">Sesuai pin src/main.cpp · Wajib kalibrasi Step-Down tepat 5.0V sebelum colok ke ESP32 VIN · Cabut VIN saat upload via USB</text>
+
+  <!-- ==================== WIRES (LAYER BEHIND COMPONENTS) ==================== -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- LED 1: Lock Status RGB -> ESP32 Left Pins (D13, D14, D25, GND) -->
+    <!-- R -> D13 (y=530) -->
+    <path d="M 255 186 L 340 186 L 340 530 L 542 530" stroke="#ef4444" stroke-width="3.2"/>
+    <!-- G -> D14 (y=474) -->
+    <path d="M 255 218 L 360 218 L 360 474 L 542 474" stroke="#22c55e" stroke-width="3.2"/>
+    <!-- B -> D25 (y=390) -->
+    <path d="M 255 250 L 380 250 L 380 390 L 542 390" stroke="#3b82f6" stroke-width="3.2"/>
+    <!-- Common -> GND Bus (x=470) -->
+    <path d="M 255 282 L 470 282 L 470 558 L 542 558" stroke="#1e293b" stroke-width="3"/>
+
+    <!-- LED 2: Connection Status RGB -> ESP32 Left Pins (D26, D32, D33, GND) -->
+    <!-- R -> D26 (y=418) -->
+    <path d="M 255 386 L 400 386 L 400 418 L 542 418" stroke="#dc2626" stroke-width="3.2"/>
+    <!-- G -> D32 (y=334) -->
+    <path d="M 255 418 L 420 418 L 420 334 L 542 334" stroke="#16a34a" stroke-width="3.2"/>
+    <!-- B -> D33 (y=362) -->
+    <path d="M 255 450 L 440 450 L 440 362 L 542 362" stroke="#2563eb" stroke-width="3.2"/>
+    <!-- Common -> GND Bus -->
+    <path d="M 255 482 L 470 482" stroke="#1e293b" stroke-width="3"/>
+
+    <!-- Reed Switch / MC-38 -> D27 (y=446) & GND -->
+    <path d="M 255 588 L 455 588 L 455 446 L 542 446" stroke="#a855f7" stroke-width="3.2"/>
+    <path d="M 255 622 L 470 622 L 470 558" stroke="#1e293b" stroke-width="3"/>
+
+    <!-- RC522 RFID -> ESP32 Right Pins -->
+    <!-- SDA -> D5 (y=390) -->
+    <path d="M 1018 158 L 835 158 L 835 390 L 766 390" stroke="#f59e0b" stroke-width="3.2"/>
+    <!-- SCK -> D18 (y=362) -->
+    <path d="M 1018 186 L 850 186 L 850 362 L 766 362" stroke="#06b6d4" stroke-width="3.2"/>
+    <!-- MOSI -> D23 (y=194) -->
+    <path d="M 1018 214 L 865 214 L 865 194 L 766 194" stroke="#10b981" stroke-width="3.2"/>
+    <!-- MISO -> D19 (y=334) -->
+    <path d="M 1018 242 L 880 242 L 880 334 L 766 334" stroke="#8b5cf6" stroke-width="3.2"/>
+    <!-- GND -> Right GND (y=558) -->
+    <path d="M 1018 298 L 910 298 L 910 558 L 766 558" stroke="#1e293b" stroke-width="3.2"/>
+    <!-- RST -> D22 (y=222) -->
+    <path d="M 1018 326 L 895 326 L 895 222 L 766 222" stroke="#ec4899" stroke-width="3.2"/>
+    <!-- 3.3V -> Right 3V3 (y=586) -->
+    <path d="M 1018 354 L 925 354 L 925 586 L 766 586" stroke="#f97316" stroke-width="3.6"/>
+
+    <!-- Relay Control Side (JD-VCC / VCC isolated optocoupler) -->
+    <!-- JD-VCC (y=472) -> Step-Down OUT+ (5V) -->
+    <path d="M 320 778 L 495 778 L 495 676 L 942 676 L 942 472 L 970 472" stroke="#ef4444" stroke-width="3.8"/>
+    <!-- VCC (y=532) -> ESP32 3V3 Bus (x=925) -->
+    <path d="M 970 532 L 925 532" stroke="#f97316" stroke-width="3.4"/>
+    <!-- IN1 (y=560) -> RX2 / GPIO16 (y=446) -->
+    <path d="M 970 560 L 820 560 L 820 446 L 766 446" stroke="#0ea5e9" stroke-width="3.4"/>
+    <!-- GND (y=588) -> Right GND Bus (x=910, y=558) -->
+    <path d="M 970 588 L 910 588 L 910 558" stroke="#1e293b" stroke-width="3.2"/>
+    <!-- Step-Down OUT+ (5V) -> ESP32 VIN (y=586) -->
+    <path d="M 495 676 L 495 586 L 542 586" stroke="#ef4444" stroke-width="3.8"/>
+    <!-- Step-Down OUT- (GND) -> ESP32 Left GND (y=558) -->
+    <path d="M 320 822 L 470 822 L 470 558" stroke="#1e293b" stroke-width="3.8"/>
+
+    <!-- 12V Power Paths (Thick Wires) -->
+    <!-- Adaptor 12V (+) -> Step-Down IN+ -->
+    <path d="M 556 778 L 430 778 L 430 875 L 52 875 L 52 778 L 80 778" stroke="#b91c1c" stroke-width="4.5"/>
+    <!-- Adaptor 12V (+) -> Relay COM -->
+    <path d="M 796 778 L 958 778 L 958 635 L 1260 635 L 1260 512 L 1218 512" stroke="#b91c1c" stroke-width="4.5"/>
+    <!-- Adaptor 12V (-) -> Step-Down IN- -->
+    <path d="M 556 822 L 450 822 L 450 902 L 34 902 L 34 822 L 80 822" stroke="#0f172a" stroke-width="4.5"/>
+    <!-- Adaptor 12V (-) -> Solenoid Black Wire (-) -->
+    <path d="M 796 822 L 1110 822" stroke="#0f172a" stroke-width="4.5"/>
+    <!-- Relay NO -> Solenoid Red Wire (+) -->
+    <path d="M 1218 476 L 1292 476 L 1292 654 L 1040 654 L 1040 726 L 1110 726" stroke="#dc2626" stroke-width="4.5"/>
+  </g>
+
+  <!-- Junction dots -->
+  <g fill="#0f172a">
+    <circle cx="470" cy="482" r="4.5"/>
+    <circle cx="470" cy="558" r="4.5"/>
+    <circle cx="910" cy="558" r="4.5"/>
+    <circle cx="925" cy="532" r="4.5" fill="#f97316"/>
+    <circle cx="495" cy="676" r="5" fill="#ef4444"/>
+  </g>
+
+  <!-- ==================== ESP32 DEVKIT V1 (CENTER) ==================== -->
+  <g transform="translate(542, 130)" filter="url(#shadow)">
+    <rect x="0" y="0" width="224" height="494" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <!-- PCB Antenna -->
+    <rect x="48" y="10" width="128" height="46" rx="4" fill="#334155"/>
+    <path d="M 62 42 L 62 22 L 82 22 L 82 42 L 102 42 L 102 22 L 122 22 L 122 42 L 142 42 L 142 22 L 162 22 L 162 42" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+    <!-- ESP-WROOM-32 Metal Shield -->
+    <rect x="44" y="64" width="136" height="122" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+    <text x="112" y="114" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800">ESP-WROOM-32</text>
+    <text x="112" y="134" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">DOIT DevKit V1</text>
+    <text x="112" y="152" text-anchor="middle" fill="#475569" font-size="10">(30-Pin)</text>
+    <!-- Buttons & USB -->
+    <rect x="50" y="438" width="28" height="22" rx="4" fill="#475569"/>
+    <text x="64" y="453" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">EN</text>
+    <rect x="146" y="438" width="28" height="22" rx="4" fill="#475569"/>
+    <text x="160" y="453" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-weight="700">BOOT</text>
+    <rect x="86" y="468" width="52" height="32" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+    <text x="112" y="488" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">USB</text>
+
+    <!-- Left 15 Pins (y = 64 + i*28, matching board coords 194..586) -->
+    <g font-size="10.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">
+      <!-- 0..14 -->
+      <circle cx="10" cy="64" r="4.5" fill="#fbbf24"/><text x="20" y="68" fill="#94a3b8">EN</text>
+      <circle cx="10" cy="92" r="4.5" fill="#fbbf24"/><text x="20" y="96" fill="#94a3b8">VP</text>
+      <circle cx="10" cy="120" r="4.5" fill="#fbbf24"/><text x="20" y="124" fill="#94a3b8">VN</text>
+      <circle cx="10" cy="148" r="4.5" fill="#fbbf24"/><text x="20" y="152" fill="#94a3b8">D34</text>
+      <circle cx="10" cy="176" r="4.5" fill="#fbbf24"/><text x="20" y="180" fill="#94a3b8">D35</text>
+      <circle cx="10" cy="204" r="5" fill="#22c55e"/><text x="20" y="208" fill="#ffffff">D32</text>
+      <circle cx="10" cy="232" r="5" fill="#3b82f6"/><text x="20" y="236" fill="#ffffff">D33</text>
+      <circle cx="10" cy="260" r="5" fill="#3b82f6"/><text x="20" y="264" fill="#ffffff">D25</text>
+      <circle cx="10" cy="288" r="5" fill="#ef4444"/><text x="20" y="292" fill="#ffffff">D26</text>
+      <circle cx="10" cy="316" r="5" fill="#a855f7"/><text x="20" y="320" fill="#ffffff">D27</text>
+      <circle cx="10" cy="344" r="5" fill="#22c55e"/><text x="20" y="348" fill="#ffffff">D14</text>
+      <circle cx="10" cy="372" r="4.5" fill="#fbbf24"/><text x="20" y="376" fill="#94a3b8">D12</text>
+      <circle cx="10" cy="400" r="5" fill="#ef4444"/><text x="20" y="404" fill="#ffffff">D13</text>
+      <circle cx="10" cy="428" r="5" fill="#94a3b8"/><text x="20" y="432" fill="#e2e8f0">GND</text>
+      <circle cx="10" cy="456" r="5" fill="#ef4444"/><text x="20" y="460" fill="#fca5a5">VIN</text>
+    </g>
+
+    <!-- Right 15 Pins -->
+    <g font-size="10.5" font-weight="700" font-family="ui-monospace, Menlo, monospace" text-anchor="end">
+      <circle cx="214" cy="64" r="5" fill="#10b981"/><text x="204" y="68" fill="#ffffff">D23</text>
+      <circle cx="214" cy="92" r="5" fill="#ec4899"/><text x="204" y="96" fill="#ffffff">D22</text>
+      <circle cx="214" cy="120" r="4.5" fill="#fbbf24"/><text x="204" y="124" fill="#94a3b8">TX0</text>
+      <circle cx="214" cy="148" r="4.5" fill="#fbbf24"/><text x="204" y="152" fill="#94a3b8">RX0</text>
+      <circle cx="214" cy="176" r="4.5" fill="#fbbf24"/><text x="204" y="180" fill="#94a3b8">D21</text>
+      <circle cx="214" cy="204" r="5" fill="#8b5cf6"/><text x="204" y="208" fill="#ffffff">D19</text>
+      <circle cx="214" cy="232" r="5" fill="#06b6d4"/><text x="204" y="236" fill="#ffffff">D18</text>
+      <circle cx="214" cy="260" r="5" fill="#f59e0b"/><text x="204" y="264" fill="#ffffff">D5</text>
+      <circle cx="214" cy="288" r="4.5" fill="#fbbf24"/><text x="204" y="292" fill="#94a3b8">TX2(17)</text>
+      <circle cx="214" cy="316" r="5" fill="#0ea5e9"/><text x="204" y="320" fill="#7dd3fc">RX2(16)</text>
+      <circle cx="214" cy="344" r="4.5" fill="#fbbf24"/><text x="204" y="348" fill="#94a3b8">D4</text>
+      <circle cx="214" cy="372" r="4.5" fill="#fbbf24"/><text x="204" y="376" fill="#94a3b8">D2</text>
+      <circle cx="214" cy="400" r="4.5" fill="#fbbf24"/><text x="204" y="404" fill="#94a3b8">D15</text>
+      <circle cx="214" cy="428" r="5" fill="#94a3b8"/><text x="204" y="432" fill="#e2e8f0">GND</text>
+      <circle cx="214" cy="456" r="5" fill="#f97316"/><text x="204" y="460" fill="#fdba74">3V3</text>
+    </g>
+  </g>
+
+  <!-- ==================== LEFT COMPONENTS ==================== -->
+
+  <!-- LED 1: Lock Status RGB -->
+  <g transform="translate(52, 130)" filter="url(#shadow)">
+    <rect width="208" height="176" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#0f172a" font-size="13" font-weight="800">LED 1: Lock Status (RGB)</text>
+    <text x="14" y="40" fill="#64748b" font-size="10.5">Seri 3x Resistor 220–330 Ω</text>
+    <!-- RGB Dome -->
+    <circle cx="48" cy="108" r="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <circle cx="48" cy="108" r="14" fill="#ef4444" opacity="0.65"/>
+    <!-- Resistors & Pins -->
+    <g font-size="10.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">
+      <rect x="92" y="48" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="59" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="60" fill="#ef4444">R → D13</text>
+      <rect x="92" y="80" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="91" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="92" fill="#16a34a">G → D14</text>
+      <rect x="92" y="112" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="123" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="124" fill="#2563eb">B → D25</text>
+      <text x="118" y="156" fill="#0f172a">COM → GND*</text>
+    </g>
+  </g>
+
+  <!-- LED 2: Connection Status RGB -->
+  <g transform="translate(52, 330)" filter="url(#shadow)">
+    <rect width="208" height="176" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#0f172a" font-size="13" font-weight="800">LED 2: Network Status (RGB)</text>
+    <text x="14" y="40" fill="#64748b" font-size="10.5">Seri 3x Resistor 220–330 Ω</text>
+    <circle cx="48" cy="108" r="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <circle cx="48" cy="108" r="14" fill="#3b82f6" opacity="0.65"/>
+    <g font-size="10.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">
+      <rect x="92" y="48" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="59" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="60" fill="#dc2626">R → D26</text>
+      <rect x="92" y="80" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="91" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="92" fill="#16a34a">G → D32</text>
+      <rect x="92" y="112" width="52" height="15" rx="3" fill="#fde68a" stroke="#b45309"/><text x="118" y="123" text-anchor="middle" fill="#78350f" font-size="9">220Ω</text>
+      <text x="154" y="124" fill="#2563eb">B → D33</text>
+      <text x="118" y="156" fill="#0f172a">COM → GND*</text>
+    </g>
+  </g>
+
+  <!-- Reed Switch / MC-38 -->
+  <g transform="translate(52, 534)" filter="url(#shadow)">
+    <rect width="208" height="120" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="14" y="24" fill="#0f172a" font-size="13" font-weight="800">Reed Switch / MC-38</text>
+    <text x="14" y="40" fill="#64748b" font-size="10.5">Magnet dekat = CLOSED (LOW)</text>
+    <rect x="18" y="54" width="66" height="22" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="51" y="69" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">SWITCH</text>
+    <rect x="18" y="84" width="66" height="20" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <text x="51" y="98" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">MAGNET</text>
+    <g font-size="10.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">
+      <text x="104" y="58" fill="#9333ea">Kaki 1 → D27</text>
+      <text x="104" y="92" fill="#0f172a">Kaki 2 → GND</text>
+    </g>
+  </g>
+
+  <!-- Step-Down Buck Converter 12V -> 5V -->
+  <g transform="translate(80, 728)" filter="url(#shadow)">
+    <rect width="240" height="128" rx="12" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="120" y="24" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Step-Down Buck Converter</text>
+    <text x="120" y="41" text-anchor="middle" fill="#bfdbfe" font-size="11" font-weight="600">12V DC → Kalibrasi Tepat 5.0V</text>
+    <!-- Potentiometer -->
+    <rect x="98" y="54" width="44" height="32" rx="4" fill="#2563eb" stroke="#93c5fd"/>
+    <circle cx="120" cy="70" r="8" fill="#fbbf24" stroke="#78350f"/>
+    <line x1="115" y1="70" x2="125" y2="70" stroke="#78350f" stroke-width="2"/>
+    <text x="120" y="106" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">Ukur 5.0V dulu!</text>
+    <!-- Terminals -->
+    <g font-size="10.5" font-weight="800" font-family="ui-monospace, Menlo, monospace">
+      <circle cx="10" cy="50" r="5" fill="#fca5a5"/><text x="20" y="54" fill="#ffffff">IN+</text>
+      <circle cx="10" cy="94" r="5" fill="#94a3b8"/><text x="20" y="98" fill="#ffffff">IN-</text>
+      <circle cx="230" cy="50" r="5" fill="#fca5a5"/><text x="220" y="54" text-anchor="end" fill="#ffffff">OUT+ 5V</text>
+      <circle cx="230" cy="94" r="5" fill="#94a3b8"/><text x="220" y="98" text-anchor="end" fill="#ffffff">OUT- GND</text>
+    </g>
+  </g>
+
+  <!-- ==================== CENTER-BOTTOM: ADAPTOR 12V ==================== -->
+  <g transform="translate(556, 728)" filter="url(#shadow)">
+    <rect width="240" height="128" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="120" y="28" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800">Adaptor 12V DC (1A–2A)</text>
+    <text x="120" y="47" text-anchor="middle" fill="#94a3b8" font-size="11">+ DC Jack Female Terminal</text>
+    <rect x="66" y="60" width="108" height="44" rx="6" fill="#334155" stroke="#64748b"/>
+    <text x="120" y="80" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="800">12V (+) → IN+ &amp; COM</text>
+    <text x="120" y="96" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="800">12V (-) → IN- &amp; Sol(-)</text>
+    <circle cx="8" cy="50" r="5" fill="#ef4444"/>
+    <circle cx="232" cy="50" r="5" fill="#ef4444"/>
+    <circle cx="8" cy="94" r="5" fill="#94a3b8"/>
+    <circle cx="232" cy="94" r="5" fill="#94a3b8"/>
+  </g>
+
+  <!-- ==================== RIGHT COMPONENTS ==================== -->
+
+  <!-- RC522 RFID Module -->
+  <g transform="translate(1018, 114)" filter="url(#shadow)">
+    <rect width="370" height="264" rx="12" fill="#1e40af" stroke="#1e3a8a" stroke-width="2"/>
+    <text x="208" y="28" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">RFID-RC522 (13.56 MHz)</text>
+    <text x="208" y="45" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">WAJIB 3.3V — JANGAN 5V!</text>
+    <!-- Antenna Coil Graphic -->
+    <rect x="132" y="64" width="214" height="174" rx="10" fill="none" stroke="#93c5fd" stroke-width="2.5"/>
+    <rect x="148" y="80" width="182" height="142" rx="8" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="164" y="96" width="150" height="110" rx="6" fill="none" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="239" y="156" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="800">ANTENNA</text>
+    <text x="239" y="174" text-anchor="middle" fill="#93c5fd" font-size="11">Tap Card Here</text>
+    <!-- 8 Pins on Left -->
+    <g font-size="11" font-weight="800" font-family="ui-monospace, Menlo, monospace">
+      <circle cx="12" cy="44" r="4.5" fill="#f59e0b"/><text x="24" y="48" fill="#ffffff">SDA (D5)</text>
+      <circle cx="12" cy="72" r="4.5" fill="#06b6d4"/><text x="24" y="76" fill="#ffffff">SCK (D18)</text>
+      <circle cx="12" cy="100" r="4.5" fill="#10b981"/><text x="24" y="104" fill="#ffffff">MOSI(D23)</text>
+      <circle cx="12" cy="128" r="4.5" fill="#8b5cf6"/><text x="24" y="132" fill="#ffffff">MISO(D19)</text>
+      <circle cx="12" cy="156" r="4" fill="#64748b"/><text x="24" y="160" fill="#93c5fd">IRQ (NC)</text>
+      <circle cx="12" cy="184" r="4.5" fill="#0f172a" stroke="#fff"/><text x="24" y="188" fill="#ffffff">GND</text>
+      <circle cx="12" cy="212" r="4.5" fill="#ec4899"/><text x="24" y="216" fill="#ffffff">RST (D22)</text>
+      <circle cx="12" cy="240" r="4.5" fill="#f97316"/><text x="24" y="244" fill="#fed7aa">3.3V</text>
+    </g>
+  </g>
+
+  <!-- 1-Channel Relay Module 5V (JD-VCC / VCC Optocoupler) -->
+  <g transform="translate(970, 424)" filter="url(#shadow)">
+    <rect width="248" height="192" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+    <text x="124" y="21" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">Modul Relay 5V (JD-VCC / VCC)</text>
+    <text x="124" y="35" text-anchor="middle" fill="#fef08a" font-size="10" font-weight="700">CABUT CAP JD-VCC–VCC! (Active-LOW)</text>
+    <!-- Blue Relay Cube -->
+    <rect x="98" y="48" width="80" height="114" rx="6" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="138" y="96" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">SONGLE</text>
+    <text x="138" y="112" text-anchor="middle" fill="#bfdbfe" font-size="10">5V / 10A</text>
+    <text x="138" y="132" text-anchor="middle" fill="#fde047" font-size="9" font-weight="700">Fail-Secure: NO</text>
+    <!-- Left 2-pin Jumper Header (JD-VCC, VCC) -->
+    <rect x="4" y="39" width="88" height="44" rx="4" fill="rgba(0,0,0,0.22)"/>
+    <g font-size="10" font-weight="800" font-family="ui-monospace, Menlo, monospace">
+      <circle cx="12" cy="48" r="4.5" fill="#fca5a5"/><text x="21" y="52" fill="#ffffff">JD-VCC(5V)</text>
+      <circle cx="12" cy="72" r="4" fill="#94a3b8"/><text x="21" y="76" fill="#fecaca">VCC(kosong)</text>
+    </g>
+    <!-- Left 3-pin Control Header (VCC, IN1, GND) -->
+    <rect x="4" y="94" width="88" height="84" rx="4" fill="rgba(0,0,0,0.22)"/>
+    <g font-size="10" font-weight="800" font-family="ui-monospace, Menlo, monospace">
+      <circle cx="12" cy="108" r="4.5" fill="#fdba74"/><text x="21" y="112" fill="#fed7aa">VCC (3V3)</text>
+      <circle cx="12" cy="136" r="4.5" fill="#7dd3fc"/><text x="21" y="140" fill="#ffffff">IN1 (D16)</text>
+      <circle cx="12" cy="164" r="4.5" fill="#0f172a" stroke="#fff"/><text x="21" y="168" fill="#ffffff">GND</text>
+    </g>
+    <!-- Right Screw Terminals -->
+    <g font-size="11" font-weight="800" font-family="ui-monospace, Menlo, monospace" text-anchor="end">
+      <rect x="218" y="42" width="22" height="22" rx="3" fill="#16a34a" stroke="#14532d"/>
+      <text x="212" y="57" fill="#ffffff">NO</text>
+      <rect x="218" y="77" width="22" height="22" rx="3" fill="#16a34a" stroke="#14532d"/>
+      <text x="212" y="92" fill="#ffffff">COM</text>
+      <rect x="218" y="112" width="22" height="22" rx="3" fill="#16a34a" stroke="#14532d"/>
+      <text x="212" y="127" fill="#fecaca">NC</text>
+    </g>
+  </g>
+
+  <!-- Solenoid 12V (4-Kabel) + 1N4007 Flyback Diode -->
+  <g transform="translate(1090, 676)" filter="url(#shadow)">
+    <rect width="330" height="202" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#0f172a" font-size="13.5" font-weight="800">Solenoid Door Lock 12V + Dioda 1N4007</text>
+
+    <!-- Parallel 1N4007 Diode Graphic between Red (y=50) & Black (y=146) -->
+    <line x1="20" y1="50" x2="140" y2="50" stroke="#dc2626" stroke-width="4.5"/>
+    <line x1="20" y1="146" x2="140" y2="146" stroke="#0f172a" stroke-width="4.5"/>
+    <circle cx="62" cy="50" r="4.5" fill="#dc2626"/>
+    <circle cx="62" cy="146" r="4.5" fill="#0f172a"/>
+    <line x1="62" y1="50" x2="62" y2="146" stroke="#64748b" stroke-width="2.5"/>
+    <!-- Diode Body -->
+    <rect x="48" y="72" width="28" height="52" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+    <!-- White/Silver Cathode Band at TOP (toward NO / +12V) -->
+    <rect x="49" y="77" width="26" height="8" fill="#e2e8f0"/>
+    <text x="84" y="88" fill="#0f172a" font-size="11" font-weight="800">1N4007</text>
+    <text x="84" y="103" fill="#dc2626" font-size="9.5" font-weight="700">▲ Garis putih</text>
+    <text x="84" y="116" fill="#dc2626" font-size="9.5" font-weight="700">ke NO (+12V)</text>
+
+    <!-- Solenoid Body -->
+    <rect x="148" y="42" width="166" height="122" rx="8" fill="#64748b" stroke="#334155" stroke-width="2"/>
+    <rect x="274" y="62" width="32" height="32" rx="4" fill="#cbd5e1" stroke="#475569"/>
+    <text x="212" y="86" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">SOLENOID</text>
+    <text x="212" y="104" text-anchor="middle" fill="#e2e8f0" font-size="10.5">12V Fail-Secure</text>
+    <text x="212" y="124" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">2 Kabel Tebal = Koil</text>
+    <text x="212" y="142" text-anchor="middle" fill="#cbd5e1" font-size="9">2 Kabel Tipis = Isolasi</text>
+
+    <text x="16" y="186" fill="#64748b" font-size="10.5">*2 kabel tipis (limit switch internal) tidak dipakai — tutup dengan isolasi.</text>
+  </g>
+
+  <!-- ==================== FOOTER NOTES ==================== -->
+  <rect x="24" y="914" width="1412" height="34" rx="8" fill="#e2e8f0"/>
+  <text x="40" y="935" fill="#1e293b" font-size="11.5" font-weight="600">
+    *Common LED ke GND (common-cathode) atau 3V3 (common-anode).  Modul Relay JD-VCC: CABUT cap JD-VCC–VCC; JD-VCC → 5V Step-Down, VCC → 3V3 ESP32, IN → RX2 (GPIO16).  Semua jalur 12V terisolasi di sisi COM/NO.
+  </text>
+</svg>

@@ -27,6 +27,7 @@ constexpr uint8_t DOOR_SENSOR_PIN = 27;
 constexpr int DOOR_OPEN_LEVEL = HIGH;
 constexpr unsigned long SENSOR_DEBOUNCE_MS = 40;
 constexpr unsigned long AUTO_LOCK_DELAY_MS = 30000;
+constexpr unsigned long SOLENOID_PULSE_MS = 150;
 
 // RGB lock-status LED.
 constexpr uint8_t LOCK_LED_R = 13;
@@ -100,6 +101,15 @@ void setLockIndicator(bool red, bool green, bool blue)
 void setSimulatedLock(bool isUnlocked)
 {
   writeRgb(simulatedLockLed, !isUnlocked, isUnlocked, false);
+}
+
+// Pulsa atomik <200ms agar durasi nyala solenoid tidak pernah molor
+// meskipun koneksi Wi-Fi / MQTT sedang sibuk atau reconnect.
+void pulseSolenoidUnlock()
+{
+  setSimulatedLock(true);
+  delay(SOLENOID_PULSE_MS);
+  setSimulatedLock(false);
 }
 
 bool networkCredentialsConfigured()
@@ -231,8 +241,8 @@ void handleAuthorizedCard(const String &uid)
     sessionActive = true;
     doorWasOpened = false;
     waitingForTapOut = false;
-    setSimulatedLock(true);
     logEvent("ACCESS_GRANTED", uid);
+    pulseSolenoidUnlock();
     return;
   }
 
@@ -437,6 +447,9 @@ void setup()
 
   pinMode(DOOR_SENSOR_PIN, INPUT_PULLUP);
 
+  // Pastikan pin relay (GPIO16 Active-LOW) sudah HIGH sebelum jadi OUTPUT agar tidak klik saat boot.
+  setSimulatedLock(false);
+
   const uint8_t ledPins[] = {
       LOCK_LED_R, LOCK_LED_G, LOCK_LED_B,
       CONNECTION_LED_R, CONNECTION_LED_G, CONNECTION_LED_B,
@@ -490,12 +503,12 @@ void loop()
   maintainNetworkConnection();
   updateDoorSensor();
 
-  const unsigned long autoLockNow = millis();
+  const unsigned long now = millis();
   if (waitingForTapOut &&
-      autoLockNow - closedAt >= AUTO_LOCK_DELAY_MS)
+      now - closedAt >= AUTO_LOCK_DELAY_MS)
   {
     lockCabinet("AUTO_LOCK");
-    autoLockAnimationAt = autoLockNow;
+    autoLockAnimationAt = now;
     autoLockAnimationActive = true;
   }
 
